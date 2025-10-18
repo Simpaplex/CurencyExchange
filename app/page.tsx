@@ -8,11 +8,15 @@ import css from './page.module.css';
 import { useCurrencyStore } from '@/lib/stores/currencyStore';
 import Loader from '@/components/Loader/Loader';
 import ExchangeForm from '@/components/ExchangeForm/ExchangeForm';
+import ExchangeInfo from '@/components/ExchangeInfo/ExchangeInfo';
 
 export default function Home() {
   const isError = useCurrencyStore((state) => state.isError);
   const isLoading = useCurrencyStore((state) => state.isLoading);
   const exchangeInfo = useCurrencyStore((state) => state.exchangeInfo)
+
+  console.log(exchangeInfo);
+  
 
   return (
     <main className={css.main}>
@@ -20,7 +24,8 @@ export default function Home() {
         <Container>
           <ExchangeForm/>
           {!isError && !exchangeInfo &&
-          <Heading info title="What currencies do you want to exchange?🙂" />}
+            <Heading info title="What currencies do you want to exchange?🙂" />}
+          {exchangeInfo && <ExchangeInfo {...exchangeInfo} />}
           {isLoading && <Loader/>}
           {isError && (
             <Heading

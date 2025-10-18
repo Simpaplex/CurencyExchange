@@ -1,3 +1,54 @@
+// import axios from 'axios';
+
+// const apiKey = process.env.NEXT_PUBLIC_API_LAYER_API_KEY;
+
+// const instance = axios.create({
+//   baseURL: 'https://api.apilayer.com/exchangerates_data/',
+//   headers: { apikey: apiKey ?? '' },
+// });
+
+// interface ExchangeCredentials{
+//   amount: string;
+//   from: string;
+//   to: string;
+// }
+
+// interface ExchangeInfo{
+//   rate: number;
+// }
+
+// interface ExchangeQuery {
+//   amount: string;
+//   from: string;
+//   to: string;
+// }
+// interface ExchangeResponce {
+//   query: ExchangeQuery;
+//   info: ExchangeInfo;
+//   result: number;
+// }
+
+
+
+// export const exchangeCurrency = async (credentials: ExchangeCredentials): Promise<{ amount: string; from: string; to: string; rate: number; result: number }> => {
+//   console.log(credentials);
+  
+//   const {
+//     data: { query, info, result },
+//   }:{data: ExchangeResponce} = await instance.get('/convert', {
+//     params: credentials,
+//   });
+
+
+//   return { ...query, rate: info.rate, result };
+// };
+
+// export const latestRates = async (baseCurrency: string): Promise<[string, number][]> => {
+//   const { data }: {data:{rates:Record<string,number>}} = await instance.get(`/latest?symbols&base=${baseCurrency}`);
+
+//   return Object.entries(data.rates);
+// };
+
 import axios from 'axios';
 
 const apiKey = process.env.NEXT_PUBLIC_API_LAYER_API_KEY;
@@ -7,18 +58,44 @@ const instance = axios.create({
   headers: { apikey: apiKey ?? '' },
 });
 
-export const exchangeCurrency = async (credentials) => {
+export interface ExchangeCredentials {
+  from: string;
+  to: string;
+  amount: string;
+}
+
+interface ExchangeQuery {
+  from: string;
+  to: string;
+  amount: string;
+}
+
+interface ExchangeInfo {
+  rate: number;
+}
+
+interface ExchangeResponse {
+  query: ExchangeQuery;
+  info: ExchangeInfo;
+  result: number;
+}
+
+export const exchangeCurrency = async (
+  credentials: ExchangeCredentials
+): Promise<{ from: string; to: string; amount: string; rate: number; result: number }> => {
   const {
     data: { query, info, result },
-  } = await instance.get('/convert', {
+  }: { data: ExchangeResponse } = await instance.get('/convert', {
     params: credentials,
   });
 
   return { ...query, rate: info.rate, result };
 };
 
-export const latestRates = async (baseCurrency) => {
-  const { data } = await instance.get(`/latest?symbols&base=${baseCurrency}`);
+export const latestRates = async (baseCurrency: string): Promise<[string, number][]> => {
+  const { data }: { data: { rates: Record<string, number> } } = await instance.get(
+    `/latest?symbols&base=${baseCurrency}`
+  );
 
   return Object.entries(data.rates);
 };
