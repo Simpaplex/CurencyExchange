@@ -5,8 +5,19 @@ import { RiExchangeDollarFill } from 'react-icons/ri';
 import styles from './ExchangeForm.module.css';
 
 export default function ExchangeForm() {
+  const handleSubmit = (formData: FormData) => {
+    const value = formData.get('currency') as string
+    console.log("value", value);
+    
+    const [amount, from, , to] = value.split(' ');
+    console.log("amount", amount,"from", from,"to" , to);
+    
+  }
+
+
+
   return (
-    <form className={styles.form}>
+    <form className={styles.form} action={handleSubmit}>
       <button className={styles.button} type="submit">
         <RiExchangeDollarFill className={styles.icon} />
       </button>
